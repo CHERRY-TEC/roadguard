@@ -75,7 +75,15 @@ cd android
 gradlew assembleDebug
 ```
 
-The APK is at `android/app/build/outputs/apk/debug/app-debug.apk` (copy it locally as `RoadGuard.apk`, which is gitignored). Requires JDK 21 and Android SDK 35+ (`local.properties` must point to the SDK). Debug APKs install with "Install unknown apps" enabled. The APK contains **no bot token** — it calls `VITE_API_BASE_URL/api/telegram`. You must opt in to crash detection in Settings; the service then requests notification, location and battery-optimization access.
+The APK is at `android/app/build/outputs/apk/debug/app-debug.apk` (copy it locally as `RoadGuard.apk`, which is gitignored). Requires JDK 21 and Android SDK 35+ (`local.properties` must point to the SDK). Build a signed release with `gradlew assembleRelease` (`RoadGuard-release.apk`, targetSdk 35); this is the one to share. If an older debug build is already installed, **uninstall it first** — release and debug use different signing keys. The APK contains **no bot token** — it calls `VITE_API_BASE_URL/api/telegram`. You must opt in to crash detection in Settings; the service then requests notification, location and battery-optimization access.
+
+### If the phone says "App not installed" / nothing happens
+
+1. Open **Settings → Security/Privacy → Install unknown apps** and allow the app you are opening the file from (WhatsApp, Files, Chrome) to install unknown apps.
+2. Download the APK to storage first, then open it from the **Files** app rather than tapping the chat bubble.
+3. Uninstall any older RoadGuard version before installing the release build (signature changed).
+4. If Play Protect blocks it, open Play Store → Play Protect → scan, then choose **Install anyway** (the option is sometimes under “More”).
+5. The APK needs Android 8.0 (API 26) or newer.
 
 ## Install as an app (PWA)
 

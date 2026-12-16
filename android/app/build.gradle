@@ -7,12 +7,25 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+def releaseStore = new File(rootProject.projectDir, '../roadguard-release.jks')
+
 android {
     namespace = "com.roadguard.app"
     compileSdk = rootProject.ext.compileSdkVersion
+    signingConfigs {
+        release {
+            if (releaseStore.exists()) {
+                storeFile releaseStore
+                storePassword 'roadguard123'
+                keyAlias 'roadguard'
+                keyPassword 'roadguard123'
+            }
+        }
+    }
     defaultConfig {
         applicationId "com.roadguard.app"
         minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -24,8 +37,10 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled true
+            // R8 can strip Capacitor plugin classes; keep them for reliability.
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (releaseStore.exists()) signingConfig signingConfigs.release
         }
     }
 }
