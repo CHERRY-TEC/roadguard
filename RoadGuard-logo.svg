@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="RoadGuard logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#083b37" flood-opacity="0.35"/>
+    </filter>
+    <filter id="pinShadow" x="-20%" y="-10%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#7c2d12" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- App icon background -->
+  <rect x="64" y="64" width="896" height="896" rx="220" fill="url(#bg)"/>
+  <rect x="64" y="64" width="896" height="896" rx="220" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="4"/>
+  <circle cx="300" cy="260" r="220" fill="#ffffff" fill-opacity="0.07"/>
+  <circle cx="800" cy="820" r="260" fill="#042f2e" fill-opacity="0.18"/>
+
+  <!-- Shield -->
+  <g filter="url(#shadow)">
+    <path d="M512 210 L760 300 L760 520 C760 670 650 780 512 840 C374 780 264 670 264 520 L264 300 Z" fill="#f0fdfa" fill-opacity="0.16" stroke="#ecfeff" stroke-opacity="0.95" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M512 255 L715 330 L715 520 C715 645 625 735 512 788 C399 735 309 645 309 520 L309 330 Z" fill="url(#shield)" />
+  </g>
+
+  <!-- Road -->
+  <path d="M420 745 C430 690 465 650 500 605 C545 548 575 505 565 450 C555 395 515 365 470 340" fill="none" stroke="#134e4a" stroke-opacity="0.22" stroke-width="78" stroke-linecap="round"/>
+  <path d="M420 745 C430 690 465 650 500 605 C545 548 575 505 565 450 C555 395 515 365 470 340" fill="none" stroke="#f8fafc" stroke-width="54" stroke-linecap="round"/>
+  <path d="M420 745 C430 690 465 650 500 605 C545 548 575 505 565 450 C555 395 515 365 470 340" fill="none" stroke="#0f766e" stroke-width="8" stroke-linecap="round" stroke-dasharray="28 34"/>
+
+  <!-- Alert/location pin -->
+  <g filter="url(#pinShadow)">
+    <path d="M635 390 C690 390 735 434 735 488 C735 560 676 618 635 665 C594 618 535 560 535 488 C535 434 580 390 635 390 Z" fill="#f59e0b"/>
+    <circle cx="635" cy="488" r="38" fill="#fff7ed"/>
+    <path d="M635 458 L635 500" stroke="#b45309" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="635" cy="522" r="7" fill="#b45309"/>
+  </g>
+
+  <!-- Subtle check mark on shield base -->
+  <path d="M392 585 L462 655 L585 525" fill="none" stroke="#ecfeff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9"/>
+
+  <!-- Wordmark -->
+  <text x="512" y="930" text-anchor="middle" font-family="Arial Black, Segoe UI, sans-serif" font-size="86" font-weight="800" letter-spacing="6" fill="#ecfeff">ROADGUARD</text>
+</svg>

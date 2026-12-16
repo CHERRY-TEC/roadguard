@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.env
+.env.local
+.vercel/
+# Build artifacts should not live in git (download from releases instead)
+RoadGuard.apk
+android/app/src/androidTest/
+android/app/src/test/
+
+# Generated Android build output / local SDK config
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/public/
+
+.vercel
+.env*
