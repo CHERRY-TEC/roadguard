@@ -5,6 +5,7 @@ dist/
 .vercel/
 # Build artifacts should not live in git (download from releases instead)
 RoadGuard.apk
+RoadGuard-release.apk
 *.jks
 android/app/src/androidTest/
 android/app/src/test/
