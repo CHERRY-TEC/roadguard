@@ -40,10 +40,7 @@
             android:name=".CrashDetectionService"
             android:enabled="true"
             android:exported="false"
-            android:foregroundServiceType="specialUse|location">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Crash detection uses the accelerometer to warn the user after a possible road accident." />
+            android:foregroundServiceType="location">
         </service>
 
         <receiver android:name=".CancelSosReceiver" android:exported="false" />

@@ -19,6 +19,9 @@ android {
                 storePassword 'roadguard123'
                 keyAlias 'roadguard'
                 keyPassword 'roadguard123'
+                // v1 signing keeps the APK installable on older OEM installers.
+                v1SigningEnabled true
+                v2SigningEnabled true
             }
         }
     }
