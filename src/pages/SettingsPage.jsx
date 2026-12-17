@@ -23,16 +23,25 @@ export default function SettingsPage() {
   const [confirmClear, setConfirmClear] = useState(false)
   const [crashMessage, setCrashMessage] = useState('')
   const [permissions, setPermissions] = useState(null)
+  const [isDemo, setIsDemo] = useState(false)
   const fileRef = useRef(null)
 
   const refreshPermissions = async () => {
     if (!Capacitor.isNativePlatform()) return
-    try { setPermissions(await CrashDetection.checkPermissions()) } catch { /* bridge unavailable */ }
+    try {
+      setPermissions(await CrashDetection.checkPermissions())
+      const info = await CrashDetection.buildInfo()
+      setIsDemo(!!info?.demo)
+    } catch { /* bridge unavailable */ }
   }
   useEffect(() => { refreshPermissions() }, [])
 
   const allowBackgroundLocation = async () => {
-    try { await CrashDetection.requestBackgroundLocation() } catch { /* user declined */ }
+    try {
+      const result = await CrashDetection.requestBackgroundLocation()
+      if (result?.demo) setCrashMessage('Background location is not included in the demo APK to avoid Play Protect. Use the full build for that feature.')
+      else if (result?.openedSettings) setCrashMessage('Choose “Allow all the time” for RoadGuard in Android settings.')
+    } catch { /* user declined */ }
     refreshPermissions()
   }
   const allowBatteryExemption = async () => {
@@ -148,19 +157,21 @@ export default function SettingsPage() {
             <p className="text-xs font-bold text-slate-800 dark:text-white">Android permissions</p>
             {[
               ['Foreground location', permissions.location],
-              ['Background location (step 2)', permissions.backgroundLocation],
+              [isDemo ? 'Background location — not in demo APK' : 'Background location (step 2)', isDemo ? null : permissions.backgroundLocation],
               ['Battery exemption (step 3)', permissions.batteryExempt],
-              ['SMS fallback', permissions.sms],
+              [isDemo ? 'SMS fallback — not in demo APK' : 'SMS fallback', isDemo ? null : permissions.sms],
             ].map(([label, ok]) => (
-              <p key={label} className={`flex items-center gap-2 text-[11px] font-semibold ${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-300'}`}>
-                <span>{ok ? '✓' : '○'}</span> {label}
+              <p key={label} className={`flex items-center gap-2 text-[11px] font-semibold ${ok === true ? 'text-emerald-600 dark:text-emerald-400' : ok === false ? 'text-amber-600 dark:text-amber-300' : 'text-slate-400'}`}>
+                <span>{ok === true ? '✓' : ok === false ? '○' : '—'}</span> {label}
               </p>
             ))}
             <div className="flex flex-wrap gap-2 pt-1">
-              {!permissions.backgroundLocation && <Button size="sm" variant="secondary" onClick={allowBackgroundLocation}>Allow background location</Button>}
+              {!isDemo && !permissions.backgroundLocation && <Button size="sm" variant="secondary" onClick={allowBackgroundLocation}>Allow background location</Button>}
               {!permissions.batteryExempt && <Button size="sm" variant="secondary" onClick={allowBatteryExemption}>Ignore battery optimization</Button>}
             </div>
-            <p className="text-[10px] leading-relaxed text-slate-400">SMS permission is requested when you save a phone number in the emergency contact form.</p>
+            <p className="text-[10px] leading-relaxed text-slate-400">{isDemo
+              ? 'Demo APK omits background location and SMS to avoid Play Protect. Telegram SOS, maps and the in-app countdown still work.'
+              : 'SMS permission is requested when you save a phone number in the emergency contact form.'}</p>
           </div>
         )}
 

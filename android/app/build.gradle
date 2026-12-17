@@ -12,6 +12,7 @@ def releaseStore = new File(rootProject.projectDir, '../roadguard-release.jks')
 android {
     namespace = "com.roadguard.app"
     compileSdk = rootProject.ext.compileSdkVersion
+    buildFeatures { buildConfig = true }
     signingConfigs {
         release {
             if (releaseStore.exists()) {

@@ -179,8 +179,16 @@ public class CrashDetectionPlugin extends Plugin {
 
     @PluginMethod
     public void requestSmsPermission(PluginCall call) {
+        JSObject ret = new JSObject();
+        if ("demo".equals(BuildConfig.FLAVOR)) {
+            ret.put("granted", false);
+            ret.put("demo", true);
+            call.resolve(ret);
+            return;
+        }
         if (getPermissionState("sms") == PermissionState.GRANTED) {
-            call.resolve();
+            ret.put("granted", true);
+            call.resolve(ret);
             return;
         }
         requestPermissionForAlias("sms", call, "smsOnlyPermissionCallback");
@@ -195,15 +203,43 @@ public class CrashDetectionPlugin extends Plugin {
 
     @PluginMethod
     public void requestBackgroundLocation(PluginCall call) {
+        JSObject ret = new JSObject();
+        // The demo APK intentionally does not declare background location.
+        if ("demo".equals(BuildConfig.FLAVOR)) {
+            ret.put("granted", false);
+            ret.put("demo", true);
+            call.resolve(ret);
+            return;
+        }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            call.resolve();
+            ret.put("granted", true);
+            call.resolve(ret);
             return;
         }
         if (getPermissionState("backgroundLocation") == PermissionState.GRANTED) {
-            call.resolve();
+            ret.put("granted", true);
+            call.resolve(ret);
             return;
         }
-        requestPermissionForAlias("backgroundLocation", call, "backgroundLocationCallback");
+        // Android 11+ does not show a runtime dialog for background location.
+        // Send the user to the app's permission screen to choose "All the time".
+        try {
+            Intent settings = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            settings.setData(Uri.parse("package:" + getContext().getPackageName()));
+            settings.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(settings);
+        } catch (Exception ignored) { }
+        ret.put("granted", false);
+        ret.put("openedSettings", true);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void buildInfo(PluginCall call) {
+        JSObject ret = new JSObject();
+        ret.put("flavor", BuildConfig.FLAVOR);
+        ret.put("demo", "demo".equals(BuildConfig.FLAVOR));
+        call.resolve(ret);
     }
 
     @PermissionCallback
