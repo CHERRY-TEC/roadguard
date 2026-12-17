@@ -75,7 +75,11 @@ cd android
 gradlew assembleDebug
 ```
 
-The APK is at `android/app/build/outputs/apk/debug/app-debug.apk` (copy it locally as `RoadGuard.apk`, which is gitignored). Requires JDK 21 and Android SDK 35+ (`local.properties` must point to the SDK). Build a signed release with `gradlew assembleRelease` (`RoadGuard-release.apk`, targetSdk 35); this is the one to share. If an older debug build is already installed, **uninstall it first** — release and debug use different signing keys. The APK contains **no bot token** — it calls `VITE_API_BASE_URL/api/telegram`. You must opt in to crash detection in Settings; the service then requests notification, location and battery-optimization access.
+The APK is at `android/app/build/outputs/apk/debug/app-debug.apk` (copy it locally as `RoadGuard.apk`, which is gitignored). Requires JDK 21 and Android SDK 35+ (`local.properties` must point to the SDK). Two signed variants exist:
+- `gradlew assembleDemoRelease` → `app-demo-release.apk` (share this one). It removes SEND_SMS, background location, full-screen-intent and special-use permissions so Play Protect does not block a sideload. Crash detection, Telegram SOS, maps and the intro still work; silent SMS and background GPS are disabled.
+- `gradlew assembleFullRelease` → full-feature build for sideloading where Play Protect is disabled; includes native SMS/background alerts and needs Play policy declarations for a store listing.
+
+Both use `targetSdk 35`. If an older debug build is already installed, **uninstall it first** — release and debug use different signing keys. The APK contains **no bot token** — it calls `VITE_API_BASE_URL/api/telegram`. You must opt in to crash detection in Settings; the service then requests notification, location and battery-optimization access.
 
 ### If the phone says "App not installed" / nothing happens
 
